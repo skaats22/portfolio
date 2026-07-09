@@ -1,142 +1,177 @@
-.navbarContainer {
+.sidebarNav {
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100vh;
+  left: 0;
+  padding: 16px 12px;
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 50px;             /* fixed height for navbar */
-  display: flex;
-  justify-content: center;
-  align-items: center;      /* vertically center content */
-  gap: 5px;
-  font-size: 24px;
-  background-color: white;
+  transition: width 0.2s ease;
+  width: var(--sidebar-width);
   z-index: 1100;
-  padding: 0 50px;          /* add left & right padding, leave space for hamburger */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-  /* make navbar a positioning context for absolute children */
-  position: fixed;
 }
 
-.pageTitle {
-  display: none;
-  font-size: 20px;
-  font-weight: 600;
-  margin-left: 50px; /* Leave space for hamburger */
-  user-select: none;
-  white-space: nowrap;
-  color: black;
+.sidebarNav.collapsed {
+  width: var(--sidebar-collapsed-width);
 }
 
-.navLinks a {
-  color: black;           /* or your preferred color */
-  text-decoration: none;  /* no underline */
-}
-
-.navLinks a:visited {
-  color: black;
-  text-decoration: none;
-}
-
-.navLinks a:hover,
-.navLinks a:focus,
-.navLinks a:active {
-  color: rgb(238, 153, 88);
-  text-decoration: none;
-}
-
-
-/* Hamburger button inside navbar */
-.hamburger {
-  display: none;
-  position: absolute;       /* position relative to navbar */
-  left: 10px;
-  top: 50%;                 /* vertically center */
-  transform: translateY(-50%);
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 22px;
-  background: none;
-  border: none;
+.sidebarToggle {
+  align-items: center;
+  align-self: flex-end;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #374151;
   cursor: pointer;
-  padding: 0;
-  z-index: 1100;
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 800;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
 }
 
-/* Bars inside hamburger */
-.bar {
-  width: 100%;
-  height: 3px;
-  background-color: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
+.sidebarToggle:hover,
+.sidebarToggle:focus {
+  border-color: #0f766e;
+  color: #0f766e;
 }
 
-/* Hamburger open animation */
-.hamburger.open .top {
-  transform: translateY(9.5px) rotate(45deg);
+.sidebarBrand {
+  align-items: center;
+  color: #111827;
+  display: flex;
+  gap: 10px;
+  min-height: 38px;
+  text-decoration: none;
 }
 
-.hamburger.open .middle {
-  opacity: 0;
+.sidebarBrand:hover,
+.sidebarBrand:focus {
+  color: #0f766e;
+  text-decoration: none;
 }
 
-.hamburger.open .bottom {
-  transform: translateY(-9.5px) rotate(-45deg);
+.brandMark,
+.navIcon {
+  align-items: center;
+  border-radius: 6px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-weight: 800;
+  justify-content: center;
 }
 
-/* Responsive: show hamburger and hide links */
-@media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-  }
+.brandMark {
+  background: #111827;
+  color: #ffffff;
+  font-size: 0.9rem;
+  height: 36px;
+  width: 36px;
+}
 
-  
+.brandText {
+  font-size: 0.98rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
 
-  .navLinks {
-    display: none;
-    flex-direction: column;
-    align-items: left;
-    position: fixed;
-    top: 50px;
-    left: 0;
+.sidebarLinks {
+  display: grid;
+  gap: 4px;
+}
+
+.sidebarLinks a {
+  align-items: center;
+  border-radius: 6px;
+  color: #374151;
+  display: flex;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 8px;
+  text-decoration: none;
+}
+
+.sidebarLinks a:hover,
+.sidebarLinks a:focus {
+  background: #f3f4f6;
+  color: #0f766e;
+  text-decoration: none;
+}
+
+.sidebarLinks a.active {
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+}
+
+.navIcon {
+  background: #f3f4f6;
+  color: inherit;
+  font-size: 0.86rem;
+  height: 26px;
+  width: 26px;
+}
+
+.navLabel {
+  font-size: 0.94rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sidebarNav.collapsed {
+  align-items: center;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.sidebarNav.collapsed .sidebarToggle {
+  align-self: center;
+}
+
+.sidebarNav.collapsed .brandText,
+.sidebarNav.collapsed .navLabel {
+  display: none;
+}
+
+.sidebarNav.collapsed .sidebarBrand,
+.sidebarNav.collapsed .sidebarLinks a {
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .sidebarNav,
+  .sidebarNav.collapsed {
+    border-bottom: 1px solid #e5e7eb;
+    border-right: none;
+    flex-direction: row;
+    height: 56px;
+    padding: 10px 14px;
     width: 100%;
-    background-color: white;
-    padding: 15px 30px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    z-index: 1000;
   }
 
-  .navLinks.open {
-    display: flex;
-  }
-
-  .navLinks.open a {
-    font-size: 24px; /* bigger font when menu is open */
-  }
-
-  .navLinks > .separator {
+  .sidebarToggle {
     display: none;
   }
 
-  .navLinks a {
-    font-size: 20px;
-    padding: 10px 0;
+  .sidebarBrand {
+    margin-right: auto;
   }
 
-  .pageTitle {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin-left: 0;
+  .sidebarLinks {
+    display: flex;
+    gap: 2px;
   }
 
-  /* Ensure navbar has padding left so hamburger doesn't overlap title */
-  .navbarContainer {
-    padding-left: 50px;
+  .brandText,
+  .navLabel {
+    display: none;
+  }
+
+  .sidebarLinks a {
+    padding: 0 4px;
   }
 }

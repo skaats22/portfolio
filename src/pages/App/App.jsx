@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate } from "react-router";
+import { useState } from "react";
+import { Routes, Route } from "react-router";
 import "./App.css";
 import HomePage from "../HomePage/HomePage";
 import Projects from "../Projects/Projects";
@@ -10,10 +10,19 @@ import Footer from "../../components/Footer/Footer";
 import ScrollToTop from "../../components/ScrollToTop/ScrollToTop";
 
 function App() {
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
   return (
     <>
-      <div className="appContainer">
-        <NavBar />
+      <div
+        className={`appContainer ${
+          isSidebarCollapsed ? "sidebarCollapsed" : ""
+        }`}
+      >
+        <NavBar
+          isCollapsed={isSidebarCollapsed}
+          onToggle={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        />
         <div className="pageContent">
           <ScrollToTop />
           <Routes>

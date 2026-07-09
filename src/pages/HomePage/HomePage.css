@@ -1,71 +1,60 @@
-.body {
-  display: flex;
-  justify-content: center;
+.heroSection {
   align-items: center;
-  padding: 20px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: auto minmax(0, 1fr);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 24px 6px;
 }
 
-h1 {
-  text-align: center;
+.heroContent {
+  padding-top: 0;
+}
+
+.heroAvatar {
+  aspect-ratio: 1 / 1;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18),
+    0 10px 24px rgba(15, 23, 42, 0.1);
+  display: block;
+  flex: 0 0 auto;
+  height: clamp(70px, 8vw, 96px);
+  object-fit: cover;
+  object-position: center top;
+  width: clamp(70px, 8vw, 96px);
+}
+
+.heroContent h1 {
+  max-width: 700px;
+  color: #111827;
+  font-size: clamp(2.2rem, 4.5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 0.95;
   margin: 0;
-}
-
-h3 {
-  text-align: center;
-  margin: 5px 0 20px 0;
-}
-
-.biopicContainer {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 72%;
-  gap: 30px;
-}
-
-/* Image styling */
-.biopicContainer img {
-  width: 300px;  /* default width */
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-/* Bio styling */
-.bio {
-  flex: 1;  /* let bio take the rest of the space */
-  color: black;
-  font-size: 1.1rem;
-  line-height: 1.5;
   text-align: left;
 }
 
-/* Responsive: Stack vertically on smaller screens */
-@media (max-width: 1200px) {
-  .biopicContainer {
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
-  }
-  
-  .biopicContainer img {
-    width: 80%;  /* shrink image on smaller screens */
-    max-width: 250px; /* max width limit */
-    margin-bottom: 20px;
-  }
-  
-  .bio {
-    text-align: center;
-    margin: 0 50px;
-  }
+.eyebrow {
+  border-left: 3px solid #0f766e;
+  color: #0f766e;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  padding-left: 10px;
+  text-align: left;
+  text-transform: uppercase;
 }
 
-/* Optional: further shrink on really small screens */
-@media (max-width: 480px) {
-  .biopicContainer img {
-    width: 100%;
-    max-width: 250px;
-  }
+.heroIntro {
+  max-width: 620px;
+  color: #4b5563;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.35;
+  margin: 6px 0 0;
+  text-align: left;
 }
 
 .timelineWrapper {
@@ -76,4 +65,27 @@ h3 {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .heroSection {
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+    padding: 28px 18px 18px;
+  }
+
+  .heroContent h1 {
+    font-size: 3rem;
+  }
+
+  .heroAvatar {
+    height: 78px;
+    width: 78px;
+  }
+
 }
