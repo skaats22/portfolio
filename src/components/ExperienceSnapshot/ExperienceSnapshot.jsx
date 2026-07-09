@@ -97,6 +97,18 @@ export default function ExperienceSnapshot() {
               customer-facing technical systems.
             </p>
           </div>
+          <div className="snapshotContact">
+            <p className="cardEyebrow">Connect</p>
+            <a href="mailto:stevenakaats@gmail.com">stevenakaats@gmail.com</a>
+            <a
+              href="https://linkedin.com/in/stevekaats"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a href="/contact">Contact form</a>
+          </div>
         </aside>
       </div>
     </section>

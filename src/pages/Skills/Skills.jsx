@@ -61,7 +61,6 @@ export default function Skills() {
   return (
     <main className="toolkitPage">
       <section className="toolkitHero">
-        <p className="toolkitEyebrow">Toolkit</p>
         <h1>Technical foundation for customer-facing systems.</h1>
         <p>
           A practical mix of full-stack development, cloud fundamentals,
