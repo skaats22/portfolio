@@ -6,7 +6,7 @@ html, body, #root {
 }
 
 :root {
-  --sidebar-width: 190px;
+  --sidebar-width: 240px;
   --sidebar-collapsed-width: 64px;
 }
 
@@ -20,7 +20,7 @@ html, body, #root {
   flex: 1; /* Pushes footer to bottom */
   margin-left: var(--sidebar-width);
   padding-top: 0;
-  padding-bottom: 50px; /* for navbar */
+  padding-bottom: 24px;
   transition: margin-left 0.2s ease;
 }
 

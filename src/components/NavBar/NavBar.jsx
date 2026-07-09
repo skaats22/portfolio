@@ -2,7 +2,6 @@ import { NavLink } from "react-router";
 import PropTypes from "prop-types";
 import {
   FaAddressCard,
-  FaBars,
   FaBriefcase,
   FaChevronLeft,
   FaChevronRight,
@@ -14,7 +13,7 @@ import "./NavBar.css";
 const navItems = [
   { to: "/", label: "Home", icon: FaHome },
   { to: "/projects", label: "Projects", icon: FaBriefcase },
-  { to: "/skills", label: "Skills", icon: FaCode },
+  { to: "/skills", label: "Toolkit", icon: FaCode },
   { to: "/contact", label: "Contact", icon: FaAddressCard },
 ];
 
@@ -22,24 +21,17 @@ export default function NavBar({ isCollapsed, onToggle }) {
   return (
     <nav className={`sidebarNav ${isCollapsed ? "collapsed" : ""}`}>
       <button
-        className="sidebarToggle"
+        className="sidebarHeader"
         onClick={onToggle}
         aria-label={isCollapsed ? "Expand menu" : "Collapse menu"}
         aria-expanded={!isCollapsed}
       >
-        {isCollapsed ? (
-          <FaChevronRight aria-hidden="true" />
-        ) : (
-          <FaChevronLeft aria-hidden="true" />
-        )}
-      </button>
-
-      <NavLink className="sidebarBrand" to="/">
-        <span className="brandMark">
-          <FaBars aria-hidden="true" />
-        </span>
+        <span className="brandMark">SK</span>
         <span className="brandText">Steve Kaats</span>
-      </NavLink>
+        <span className="sidebarHeaderIcon" aria-hidden="true">
+          {isCollapsed ? <FaChevronRight /> : <FaChevronLeft />}
+        </span>
+      </button>
 
       <div className="sidebarLinks">
         {navItems.map((item) => (

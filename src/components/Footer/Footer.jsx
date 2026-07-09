@@ -1,23 +1,21 @@
-// Footer
-import { NavLink, Link } from "react-router";
-import { useState, useEffect } from "react";
 import "./Footer.css";
 import linkedin from "../../assets/liblack.png";
 
 export default function Footer() {
   return (
-    <div className="footer">
-      <p className="copy">&copy; 2025 Steve Kaats</p>
-      <p>😃</p>
-      <p className="logo">
+    <footer className="footer">
+      <p>&copy; 2026 Steve Kaats</p>
+      <div className="footerLinks">
+        <a href="mailto:stevenakaats@gmail.com">Email</a>
         <a
           href="https://linkedin.com/in/stevekaats"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
         >
-          <img src={linkedin} alt="li logo" style={{ height: "44px" }} />
+          <img src={linkedin} alt="" />
         </a>
-      </p>
-    </div>
+      </div>
+    </footer>
   );
 }
