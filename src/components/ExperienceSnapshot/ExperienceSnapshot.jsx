@@ -50,11 +50,10 @@ export default function ExperienceSnapshot() {
   return (
     <section className="experienceSnapshot" aria-labelledby="snapshot-title">
       <div className="snapshotHeader">
-        <p className="snapshotEyebrow">How I got here</p>
-        <h2 id="snapshot-title">Customer experience, now paired with technical depth.</h2>
+        <h2 id="snapshot-title">Building and bringing AI-powered fintech products to market.</h2>
         <p>
-          A quick version of the path from sales and GTM into fintech, AI, and
-          hands-on product systems.
+        <p className="snapshotEyebrow">How I got here</p>
+          A look at how I combined a sales background with technical product development.
         </p>
       </div>
 

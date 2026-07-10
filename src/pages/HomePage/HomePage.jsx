@@ -9,9 +9,6 @@ export default function HomePage() {
         <img className="heroAvatar" src={profPic} alt="Steve Kaats" />
         <div className="heroContent">
           <h1>Steve Kaats</h1>
-          <p className="heroIntro">
-            Turning customer problems into working systems.
-          </p>
         </div>
       </section>
 
