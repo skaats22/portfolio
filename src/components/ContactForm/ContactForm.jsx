@@ -1,57 +1,18 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import ReCAPTCHA from "react-google-recaptcha";
 import "./ContactForm.css";
 
 export default function ContactForm() {
   const form = useRef();
+  const recaptcha = useRef();
   const [status, setStatus] = useState({ message: "", type: "" });
-  const [captchaVerified, setCaptchaVerified] = useState(false);
-
-  useEffect(() => {
-    // Load reCAPTCHA script if not present
-    const existingScript = document.querySelector(
-      'script[src="https://www.google.com/recaptcha/api.js"]'
-    );
-    if (!existingScript) {
-      const script = document.createElement("script");
-      script.src = "https://www.google.com/recaptcha/api.js";
-      script.async = true;
-      script.defer = true;
-      document.body.appendChild(script);
-    }
-
-    // Wait for reCAPTCHA API to be available, then render
-    const interval = setInterval(() => {
-      if (window.grecaptcha && window.grecaptcha.render) {
-        if (!document.querySelector("#recaptcha-container > div")) {
-          window.grecaptcha.render("recaptcha-container", {
-            sitekey: "6LfTQl0rAAAAAEIpZsoHsSeN0tRr4oieH4U1cCNh",
-            callback: () =>
-              window.dispatchEvent(
-                new CustomEvent("captcha-verified", { detail: true })
-              ),
-            "expired-callback": () =>
-              window.dispatchEvent(
-                new CustomEvent("captcha-verified", { detail: false })
-              ),
-          });
-        }
-        clearInterval(interval);
-      }
-    }, 300);
-
-    const handleCaptcha = (e) => setCaptchaVerified(e.detail);
-    window.addEventListener("captcha-verified", handleCaptcha);
-    return () => {
-      window.removeEventListener("captcha-verified", handleCaptcha);
-      clearInterval(interval);
-    };
-  }, []);
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const sendEmail = (e) => {
     e.preventDefault();
 
-    if (!captchaVerified) {
+    if (!captchaToken) {
       setStatus({
         message: "Please verify you are not a robot.",
         type: "error",
@@ -80,13 +41,13 @@ export default function ContactForm() {
         "670bWeAta9lFOvq2F" // Your EmailJS public key
       )
       .then(
-        (result) => {
+        () => {
           setStatus({ message: "Message sent successfully!", type: "success" });
           form.current.reset();
-          setCaptchaVerified(false);
-          if (window.grecaptcha) window.grecaptcha.reset();
+          setCaptchaToken("");
+          recaptcha.current?.reset();
         },
-        (error) => {
+        () => {
           setStatus({
             message: "Failed to send message. Try again later.",
             type: "error",
@@ -96,49 +57,32 @@ export default function ContactForm() {
   };
 
   return (
-    <div>
+    <div className="contactFormWrap">
       {status.message && (
-        <p
-          className="status"
-          style={{
-            color: status.type === "success" ? "green" : "red",
-            fontWeight: "bold",
-            padding: "5px",
-            width: "75%",
-            margin: "0 auto 20px auto",
-            borderRadius: "16px",
-            backgroundColor:
-              status.type === "success" ? "lightgreen" : "rgb(248, 168, 168)",
-          }}
-        >
+        <p className={`contactFormStatus ${status.type}`}>
           {status.message}
         </p>
       )}
-      <form ref={form} onSubmit={sendEmail}>
-        <label>
-          Name:
+      <form className="contactForm" ref={form} onSubmit={sendEmail}>
+        <label className="contactField">
+          <span>Name</span>
           <input type="text" name="name" required />
         </label>
-        <br />
-        <label>
-          Email:
+        <label className="contactField">
+          <span>Email</span>
           <input type="email" name="email" required />
         </label>
-        <br />
-        <label>
-          Message:
+        <label className="contactField">
+          <span>Message</span>
           <textarea name="message" required />
         </label>
-        <br />
-        <div
-          id="recaptcha-container"
-          className="g-recaptcha"
-          data-sitekey="6LfTQl0rAAAAAEIpZsoHsSeN0tRr4oieH4U1cCNh"
-          data-callback="onCaptchaSuccess"
-          data-expired-callback="onCaptchaExpired"
+        <ReCAPTCHA
+          ref={recaptcha}
+          sitekey="6LfTQl0rAAAAAEIpZsoHsSeN0tRr4oieH4U1cCNh"
+          onChange={(token) => setCaptchaToken(token || "")}
+          onExpired={() => setCaptchaToken("")}
         />
-        <br />
-        <button type="submit">Send</button>
+        <button className="contactSubmit" type="submit">Send message</button>
       </form>
     </div>
   );

@@ -51,8 +51,8 @@ export default function ExperienceSnapshot() {
     <section className="experienceSnapshot" aria-labelledby="snapshot-title">
       <div className="snapshotHeader">
         <h2 id="snapshot-title">Building and bringing AI-powered fintech products to market.</h2>
-        <p>
         <p className="snapshotEyebrow">How I got here</p>
+        <p>
           A look at how I combined a sales background with technical product development.
         </p>
       </div>
