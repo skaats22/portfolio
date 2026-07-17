@@ -98,7 +98,6 @@ export default function ExperienceSnapshot() {
           </div>
           <div className="snapshotContact">
             <p className="cardEyebrow">Connect</p>
-            <a href="mailto:stevenakaats@gmail.com">stevenakaats@gmail.com</a>
             <a
               href="https://linkedin.com/in/stevekaats"
               target="_blank"

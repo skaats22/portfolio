@@ -5,13 +5,13 @@
 }
 
 .toolkitHero {
-  border-left: 3px solid #0f766e;
+  border-left: 3px solid #7c3aed;
   max-width: 780px;
   padding-left: 14px;
 }
 
 .toolkitEyebrow {
-  color: #0f766e;
+  color: var(--color-accent-dark);
   font-size: 0.78rem;
   font-weight: 800;
   margin: 0 0 8px;
@@ -19,15 +19,16 @@
 }
 
 .toolkitHero h1 {
-  color: #111827;
+  color: var(--color-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
   line-height: 1;
   margin: 0;
   text-align: left;
 }
 
 .toolkitHero p:not(.toolkitEyebrow) {
-  color: #4b5563;
+  color: var(--color-muted);
   font-size: 1.05rem;
   line-height: 1.5;
   margin: 12px 0 0;
@@ -44,9 +45,10 @@
 .toolkitCard,
 .learningPanel,
 .appliedPanel {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: 8px;
+  box-shadow: var(--shadow-sm);
 }
 
 .toolkitCard {
@@ -54,12 +56,12 @@
 }
 
 .toolkitIcon {
-  color: #0f766e;
+  color: var(--color-primary);
   font-size: 1.25rem;
 }
 
 .toolkitCard h2 {
-  color: #111827;
+  color: var(--color-heading);
   font-size: 1.05rem;
   margin: 12px 0;
   text-align: left;
@@ -72,9 +74,10 @@
 }
 
 .toolList span {
-  background: #f3f4f6;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(196, 181, 253, 0.22);
   border-radius: 999px;
-  color: #374151;
+  color: var(--color-text);
   font-size: 0.88rem;
   font-weight: 700;
   padding: 6px 9px;
@@ -92,9 +95,14 @@
   padding: 20px;
 }
 
+.learningPanel {
+  background: var(--color-surface-soft);
+  border-left: 3px solid var(--color-primary);
+}
+
 .learningPanel h2,
 .appliedPanel h2 {
-  color: #111827;
+  color: var(--color-heading);
   font-size: 1.35rem;
   line-height: 1.2;
   margin: 0 0 16px;
@@ -107,12 +115,12 @@
 }
 
 .learningList article {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-line);
   padding-top: 10px;
 }
 
 .learningList h3 {
-  color: #111827;
+  color: var(--color-heading);
   font-size: 1rem;
   margin: 0 0 4px;
   text-align: left;
@@ -121,7 +129,7 @@
 .learningList p,
 .appliedPanel p,
 .appliedPanel li {
-  color: #4b5563;
+  color: var(--color-muted);
   font-size: 0.95rem;
   line-height: 1.45;
   margin: 0;
@@ -129,11 +137,15 @@
 }
 
 .appliedPanel {
-  background: #111827;
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.24), transparent 55%),
+    var(--color-surface-strong);
+  border-color: rgba(196, 181, 253, 0.3);
+  border-top: 3px solid var(--color-accent);
 }
 
 .appliedPanel svg {
-  color: #5eead4;
+  color: #ddd6fe;
   font-size: 1.25rem;
   margin-bottom: 12px;
 }

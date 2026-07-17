@@ -2,15 +2,26 @@
    Global Variables
 ================================= */
 :root {
-  --color-bg: #f5f6f7;
-  --color-text: #333333;
-  --color-heading: #222222;
-  --color-primary: #0a66c2;
-  --color-primary-dark: #004182;
+  --color-bg: #090b16;
+  --color-surface: #121629;
+  --color-surface-soft: #191f35;
+  --color-surface-strong: #070812;
+  --color-text: #e5e7eb;
+  --color-muted: #a6adbd;
+  --color-heading: #f8fafc;
+  --color-primary: #a78bfa;
+  --color-primary-dark: #8b5cf6;
+  --color-accent: #c084fc;
+  --color-accent-dark: #e9d5ff;
+  --color-success: #2dd4bf;
+  --color-line: rgba(196, 181, 253, 0.28);
   --color-white: #ffffff;
-  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow: rgba(0, 0, 0, 0.42);
 
-  --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-family-base: ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-family-heading: ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
 
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -18,7 +29,11 @@
   --spacing-lg: 24px;
   --spacing-xl: 40px;
 
-  --border-radius: 6px;
+  --border-radius: 8px;
+  --shadow-sm: 0 0 0 1px rgba(196, 181, 253, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 0 0 1px rgba(196, 181, 253, 0.12),
+    0 10px 22px rgba(0, 0, 0, 0.28);
 }
 
 /* ===============================
@@ -32,15 +47,24 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
+}
+
+html {
+  background: var(--color-bg);
 }
 
 body {
-  background-color: var(--color-bg);
+  background: linear-gradient(180deg, #17112d 0%, #0f0b22 46%, #090b16 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   color: var(--color-text);
   font-family: var(--font-family-base);
   font-size: 16px;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
   line-height: 1.6;
+  text-rendering: auto;
 }
 
 /* ===============================
@@ -48,7 +72,9 @@ body {
 ================================= */
 h1, h2, h3, h4, h5, h6 {
   color: var(--color-heading);
-  font-weight: 600;
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  letter-spacing: 0;
   margin-bottom: var(--spacing-sm);
 }
 
@@ -59,7 +85,7 @@ p {
 a {
   color: var(--color-primary);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.18s ease;
 }
 
 a:hover, a:focus {

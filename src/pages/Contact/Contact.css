@@ -5,13 +5,13 @@
 }
 
 .contactIntro {
-  border-left: 3px solid #0f766e;
+  border-left: 3px solid var(--color-primary);
   max-width: 780px;
   padding-left: 14px;
 }
 
 .contactEyebrow {
-  color: #0f766e;
+  color: var(--color-accent-dark);
   font-size: 0.78rem;
   font-weight: 800;
   margin: 0 0 8px;
@@ -20,15 +20,16 @@
 }
 
 .contactIntro h1 {
-  color: #111827;
+  color: var(--color-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
   line-height: 1;
   margin: 0;
   text-align: left;
 }
 
 .contactIntro p:not(.contactEyebrow) {
-  color: #4b5563;
+  color: var(--color-muted);
   font-size: 1.05rem;
   line-height: 1.5;
   margin: 12px 0 0;
@@ -44,15 +45,18 @@
 
 .contactDetails,
 .contactFormPanel {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: 8px;
+  box-shadow: var(--shadow-sm);
   padding: 20px;
 }
 
 .contactDetails {
   align-self: start;
-  background: #111827;
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.24), transparent 55%),
+    var(--color-surface-strong);
 }
 
 .contactDetails h2 {
@@ -75,7 +79,7 @@
 
 .contactDetails a:hover,
 .contactDetails a:focus {
-  color: #5eead4;
+  color: #e9d5ff;
   text-decoration: none;
 }
 

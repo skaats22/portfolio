@@ -16,13 +16,19 @@ export default function Contact() {
       <section className="contactLayout" aria-label="Contact options">
         <aside className="contactDetails">
           <h2>Direct links</h2>
-          <a href="mailto:stevenakaats@gmail.com">stevenakaats@gmail.com</a>
           <a
             href="https://linkedin.com/in/stevekaats"
             target="_blank"
             rel="noopener noreferrer"
           >
             LinkedIn
+          </a>
+          <a
+            href="https://github.com/skaats22"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
           </a>
           <p>The form stays CAPTCHA-protected to reduce automated spam.</p>
         </aside>
