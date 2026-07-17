@@ -1,82 +1,95 @@
 import {
-  FaCloud,
   FaCode,
   FaDatabase,
+  FaHandshake,
   FaProjectDiagram,
   FaTools,
+  FaArrowRight,
 } from "react-icons/fa";
 import "./Skills.css";
 
 const toolkitGroups = [
   {
-    title: "Frontend",
-    icon: FaCode,
-    tools: ["React", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind"],
+    title: "Product + Implementation",
+    icon: FaHandshake,
+    accent: "teal",
+    line: "Turning customer mess into useful rollout plans.",
+    tools: ["Requirements", "Onboarding", "Enablement"],
   },
   {
-    title: "Backend & Data",
-    icon: FaDatabase,
-    tools: ["Python", "Django", "Node", "Express", "PostgreSQL", "MongoDB"],
-  },
-  {
-    title: "Product Systems",
+    title: "Fintech Systems",
     icon: FaProjectDiagram,
-    tools: ["APIs", "Webhooks", "Payment flows", "AI workflows", "Internal tools"],
+    accent: "blue",
+    line: "Payments, collections, and workflows where details matter.",
+    tools: ["Payments", "Surcharging", "Collections"],
   },
   {
-    title: "Cloud & Tools",
-    icon: FaCloud,
-    tools: ["Git", "GitHub", "Vercel", "Google Cloud foundations", "OAuth"],
+    title: "Full-Stack Foundation",
+    icon: FaCode,
+    accent: "amber",
+    line: "Enough code to build, debug, and speak clearly with engineers.",
+    tools: ["React", "Python", "Node"],
+  },
+  {
+    title: "Technical Fluency",
+    icon: FaDatabase,
+    accent: "purple",
+    line: "Comfortable around the moving parts behind customer workflows.",
+    tools: ["APIs", "Data models", "AI workflows"],
   },
 ];
 
 const learningPath = [
   {
-    title: "Software Engineering Immersive",
-    detail: "420-hour full-time program focused on full-stack development.",
+    title: "420-hour SWE immersive",
+    detail: "Full-stack development.",
   },
   {
-    title: "Machine Learning Specialization",
-    detail: "100+ hours covering supervised learning, neural networks, and model evaluation.",
+    title: "Machine learning specialization",
+    detail: "Models, evaluation, neural networks.",
   },
   {
     title: "Google Cloud Digital Leader",
-    detail: "Cloud fundamentals, architecture, operations, and business use cases.",
+    detail: "Cloud fundamentals and business use cases.",
   },
   {
     title: "B.A. Neuroscience",
-    detail: "USC foundation in analytical thinking, systems, and human behavior.",
+    detail: "Systems, behavior, analytical thinking.",
   },
 ];
 
 const appliedInterests = [
-  "Implementing customer workflows",
-  "Connecting APIs and operational tools",
-  "Improving product onboarding",
-  "Translating customer needs into technical requirements",
-  "Building useful internal systems",
+  "Customer workflows",
+  "Payments and collections",
+  "Technical requirements",
+  "Rollout and adoption",
 ];
 
 export default function Skills() {
   return (
     <main className="toolkitPage">
       <section className="toolkitHero">
-        <h1>Technical foundation for customer-facing systems.</h1>
+        <h1>Toolkit for customer-facing technical work.</h1>
         <p>
-          A practical mix of full-stack development, cloud fundamentals,
-          product workflows, and customer context.
+          Practical range across customer workflows, fintech systems,
+          implementation, and full-stack fundamentals.
         </p>
       </section>
 
       <section className="toolkitGrid" aria-label="Technical toolkit">
         {toolkitGroups.map((group) => (
-          <article className="toolkitCard" key={group.title}>
-            <group.icon className="toolkitIcon" aria-hidden="true" />
-            <h2>{group.title}</h2>
-            <div className="toolList">
-              {group.tools.map((tool) => (
-                <span key={tool}>{tool}</span>
-              ))}
+          <article className={`toolkitCard accent-${group.accent}`} key={group.title}>
+            <div className="toolkitVisual" aria-hidden="true">
+              <group.icon />
+            </div>
+            <div className="toolkitCardBody">
+              <h2>{group.title}</h2>
+              <p>{group.line}</p>
+              <div className="toolList">
+                {group.tools.map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
             </div>
           </article>
         ))}
@@ -100,11 +113,15 @@ export default function Skills() {
           <FaTools aria-hidden="true" />
           <h2>Where it shows up</h2>
           <p>
-            Most interested in work where technical systems touch real users.
+            Most interested in work where technical systems touch real users,
+            revenue workflows, and operational teams.
           </p>
           <ul>
             {appliedInterests.map((interest) => (
-              <li key={interest}>{interest}</li>
+              <li key={interest}>
+                <FaArrowRight aria-hidden="true" />
+                {interest}
+              </li>
             ))}
           </ul>
         </aside>

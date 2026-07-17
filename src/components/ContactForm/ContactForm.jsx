@@ -79,6 +79,7 @@ export default function ContactForm() {
         <ReCAPTCHA
           ref={recaptcha}
           sitekey="6LfTQl0rAAAAAEIpZsoHsSeN0tRr4oieH4U1cCNh"
+          theme="dark"
           onChange={(token) => setCaptchaToken(token || "")}
           onExpired={() => setCaptchaToken("")}
         />

@@ -7,12 +7,14 @@ import {
   FaChevronRight,
   FaCode,
   FaHome,
+  FaUserTie,
 } from "react-icons/fa";
 import "./NavBar.css";
 
 const navItems = [
   { to: "/", label: "Home", icon: FaHome },
   { to: "/projects", label: "Projects", icon: FaBriefcase },
+  { to: "/experience", label: "Experience", icon: FaUserTie },
   { to: "/skills", label: "Toolkit", icon: FaCode },
   { to: "/contact", label: "Contact", icon: FaAddressCard },
 ];
