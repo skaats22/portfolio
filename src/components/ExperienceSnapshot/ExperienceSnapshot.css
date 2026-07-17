@@ -1,0 +1,158 @@
+.experienceSnapshot {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px 28px;
+}
+
+.snapshotHeader {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.snapshotHeader h2 {
+  color: var(--color-heading);
+  font-size: clamp(1.12rem, 1.5vw, 1.35rem);
+  line-height: 1.14;
+  margin: 0;
+}
+
+.snapshotHeader a {
+  color: #e9d5ff;
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.snapshotHeader a:hover {
+  color: #ffffff;
+}
+
+.compactStory {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.compactStep {
+  --story-accent: var(--color-accent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--story-accent), transparent 84%), transparent 52%),
+    rgba(18, 22, 41, 0.58);
+  border-radius: 8px;
+  min-height: 156px;
+  padding: 16px;
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.compactStep.accent-teal {
+  --story-accent: var(--color-success);
+}
+
+.compactStep.accent-amber {
+  --story-accent: var(--color-amber);
+}
+
+.compactStep.accent-blue {
+  --story-accent: var(--color-blue);
+}
+
+.compactStep:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.compactIcon {
+  align-items: center;
+  background:
+    radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--story-accent), #ffffff 22%, transparent 60%), transparent 34%),
+    color-mix(in srgb, var(--story-accent), transparent 86%);
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--story-accent), #ffffff 34%);
+  display: flex;
+  font-size: 1.35rem;
+  height: 48px;
+  justify-content: center;
+  margin-bottom: 14px;
+  width: 48px;
+}
+
+.stepPeriod {
+  color: color-mix(in srgb, var(--story-accent), #ffffff 34%);
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin: 0 0 5px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.compactStep h3 {
+  color: var(--color-heading);
+  font-size: 1.04rem;
+  line-height: 1.22;
+  margin: 0;
+  text-align: left;
+}
+
+.compactStep p:not(.stepPeriod) {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.38;
+  margin: 8px 0 0;
+  text-align: left;
+}
+
+.stepConnector {
+  background: linear-gradient(90deg, var(--story-accent), transparent);
+  border-radius: 999px;
+  height: 2px;
+  opacity: 0.72;
+  position: absolute;
+  right: -14px;
+  top: 38px;
+  width: 28px;
+  z-index: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .compactStep {
+    animation: scrollReveal both;
+    animation-range: entry 8% cover 30%;
+    animation-timeline: view();
+  }
+}
+
+@media (min-width: 1500px) {
+  .compactStory {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .compactStory {
+    grid-template-columns: 1fr;
+  }
+
+  .stepConnector {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .experienceSnapshot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .snapshotHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

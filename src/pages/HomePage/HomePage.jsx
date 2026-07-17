@@ -1,51 +1,93 @@
-// HomePage
-import { NavLink, Link, useNavigate } from "react-router";
-import { useState, useEffect } from "react";
-import Timeline from "../../components/Timeline/Timeline";
-import profPic from "../../assets/linkedinprofpic.jpeg";
+import ExperienceSnapshot from "../../components/ExperienceSnapshot/ExperienceSnapshot";
+import carpayCollectLogo from "../../assets/carpay-collect-logo.png";
+import profPic from "../../assets/profPic-optimized.jpg";
+import upchargeLogo from "../../assets/upcharge-logo-full.png";
 import "./HomePage.css";
+
+const proofMetrics = [
+  { value: "8 yrs", label: "customer-facing GTM" },
+  { value: "420 hrs", label: "software engineering" },
+  { value: "Fintech", label: "AI collections + payments" },
+];
+
+const featuredWork = [
+  {
+    title: "Carpay Collect",
+    label: "AI-powered loan collections",
+    logo: carpayCollectLogo,
+    accent: "blue",
+  },
+  {
+    title: "Upcharge",
+    label: "Credit surcharging platform",
+    logo: upchargeLogo,
+    accent: "teal",
+    logoTone: "light",
+  },
+  {
+    title: "Independent builds",
+    label: "Full-stack projects and prototypes",
+    accent: "amber",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      <h1>Portfolio of Steve Kaats</h1>
-      <h3>Leveraging Technology to Solve Business Problems</h3>
-      <div className="body">
-        <div className="biopicContainer">
-          <img src={profPic} alt="profile picture" />
-          <div className="bio">
-            <div>
-              I blend product, engineering, and GTM experience to turn ideas
-              into ship-ready solutions. Before moving into software
-              development, I spent 8+ years in enterprise sales and business
-              development managing $30M in annual revenue as well as partnering with
-              Fortune 1000 technology leaders. That background gives me a strong
-              understanding of customer pain points and how technical products
-              drive measurable outcomes.
-              <br />
-              <br />
-            </div>
-            <div>
-              To deepen my technical foundation, I completed a full-time
-              software engineering immersive and expanded into AI, cloud, and
-              full-stack development. Since then, I’ve built production systems
-              ranging from React and Django applications to autonomous voice
-              agents and payment workflows.
-              <br />
-              <br />
-            </div>
-            <div>
-              Today, I focus on using technology to streamline operations,
-              improve user experience, and support teams with tools that
-              actually move the business forward.
-            </div>
+      <section className="heroSection">
+        <div className="heroVisual" aria-label="Steve Kaats profile">
+          <div className="heroPulse" aria-hidden="true" />
+          <img src={profPic} alt="Steve Kaats" />
+        </div>
+
+        <div className="heroContent">
+          <h1>Steve Kaats</h1>
+          <p className="heroIntro">
+            Bridging customer experience, product, and technical implementation.
+          </p>
+
+          <div className="heroProof" aria-label="Quick proof points">
+            {proofMetrics.map((metric) => (
+              <div className="heroProofItem" key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="timelineWrapper">
-        <h2 className="sectionSubtitle">Career & Learning Timeline</h2>
-        <Timeline />
-      </div>
+      </section>
+
+      <section className="featuredWork" aria-labelledby="featured-work-title">
+        <div className="featuredHeader">
+          <h2 id="featured-work-title">Featured work</h2>
+          <a href="/projects">View projects</a>
+        </div>
+
+        <div className="featuredGrid">
+          {featuredWork.map((item) => (
+            <article className={`featuredCard accent-${item.accent}`} key={item.title}>
+              <div
+                className={`featuredVisual ${
+                  item.logoTone === "light" ? "lightLogo" : ""
+                }`}
+                aria-hidden="true"
+              >
+                {item.logo ? (
+                  <img src={item.logo} alt="" />
+                ) : (
+                  <span>Builds</span>
+                )}
+              </div>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.label}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <ExperienceSnapshot />
     </>
   );
 }
