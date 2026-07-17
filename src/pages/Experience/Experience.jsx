@@ -25,12 +25,12 @@ const timeline = [
   },
   {
     period: "2025",
-    title: "Technical reset",
+    title: "Technical upskill",
     org: "General Assembly / Stanford Online / Google Cloud",
     icon: FaCode,
     accent: "amber",
     summary:
-      "Stepped into software fundamentals so I could understand systems more deeply.",
+      "Built on my customer background with deeper software and systems training.",
     proof: [
       "Completed a full-time software engineering immersive.",
       "Built full-stack projects across React, Node, Python, Django, and databases.",

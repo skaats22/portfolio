@@ -16,10 +16,10 @@ const storySteps = [
   },
   {
     period: "2025",
-    title: "Technical reset",
+    title: "Technical upskill",
     Icon: FaCode,
     accent: "amber",
-    summary: "Full-stack training, cloud/ML basics, hands-on builds.",
+    summary: "Full-stack training layered onto customer-facing experience.",
   },
   {
     period: "Now",
